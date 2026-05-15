@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Modern Sleek Dark Palette */
+  --bg-cream: #09090b;   /* Main background - Zinc 950 */
+  --bg-warm: #18181b;    /* Slightly lighter - Zinc 900 */
+  --bg-card: #18181b;    /* Card background */
+  --bg-dark: #000000;    /* Pure black */
+
+  --text-dark: #fafafa;  /* Main text */
+  --text-body: #a1a1aa;  /* Body text - Zinc 400 */
+  --text-muted: #71717a; /* Muted text - Zinc 500 */
+  --text-light: #ffffff;
+
+  --accent-primary: #a3e635;    /* Neon Lime Green */
+  --accent-secondary: #0ea5e9;  /* Sky Blue */
+  --accent-soft: #27272a;       /* Border / Soft Zinc 800 */
+  --accent-danger: #ef4444;
+
+  --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 40px;
+  --radius-full: 100px;
+
+  --shadow-sm: 0 4px 20px rgba(0,0,0,0.4);
+  --shadow-md: 0 8px 30px rgba(163, 230, 53, 0.15);
+  --shadow-lg: 0 10px 40px rgba(163, 230, 53, 0.25);
+
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme='light'] {
+  --bg-cream: #fafafa;
+  --bg-warm: #f4f4f5;
+  --bg-card: #ffffff;
+  --bg-dark: #ffffff;
+
+  --text-dark: #09090b;
+  --text-body: #52525b;
+  --text-muted: #a1a1aa;
+  --text-light: #000000;
+
+  --accent-primary: #16a34a; /* Darker green for better contrast in light mode */
+  --accent-secondary: #0ea5e9;
+  --accent-soft: #e4e4e7;
+  
+  --shadow-sm: 0 4px 20px rgba(0,0,0,0.05);
+  --shadow-md: 0 8px 30px rgba(22, 163, 74, 0.1);
+  --shadow-lg: 0 10px 40px rgba(22, 163, 74, 0.15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── Theme switch transition (only active during switch) ── */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition:
+    background-color 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    outline-color 0.6s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transition-delay: 0s !important;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Layout */
+.section {
+  padding: 140px 8% 80px;
+  min-height: calc(100vh - 200px);
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 100px 5% 60px;
+    min-height: auto;
+  }
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-soft);
+  border-radius: 10px;
+}
+
+/* ── Split Reveal Animations ── */
+.split-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.split-line-inner {
+  display: block;
+  will-change: transform, opacity;
+  transform-origin: bottom center;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+/* Selection */
+::selection {
+  background: var(--accent-primary);
+  color: white;
+}

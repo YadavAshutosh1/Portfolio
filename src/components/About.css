@@ -1,0 +1,123 @@
+.about {
+  background: var(--bg-warm);
+}
+
+.section-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent-secondary);
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.about-heading {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: 60px;
+  color: var(--text-dark);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 40px;
+}
+
+.about-card {
+  background: var(--bg-card);
+  padding: 50px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.about-text-card {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.about-text-card p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--text-body);
+}
+
+.highlight-tags {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.highlight-tag {
+  background: var(--bg-warm);
+  padding: 15px 25px;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.about-status-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+  align-items: center;
+  gap: 40px;
+}
+
+.status-icon {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: var(--bg-dark);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.status-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.8;
+}
+
+.status-badge {
+  background: rgba(34, 197, 94, 0.1);
+  padding: 20px;
+  border-radius: var(--radius-md);
+  width: 100%;
+  border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.status-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #22c55e;
+  margin-bottom: 5px;
+  letter-spacing: 1px;
+}
+
+.status-value {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+@media (max-width: 1024px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-card {
+    padding: 30px;
+  }
+  .about-heading {
+    font-size: 2.2rem;
+  }
+}

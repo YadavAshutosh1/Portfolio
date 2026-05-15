@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <g stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g transform="translate(40, 40) scale(0.8)">
+      <path d="M 30 20 L 10 40 L 30 60 M 70 20 L 90 40 L 70 60 M 60 10 L 40 70" />
+    </g>
+    <g transform="translate(140, 140) scale(0.6) rotate(15)">
+      <path d="M 30 20 L 10 40 L 30 60 M 70 20 L 90 40 L 70 60 M 60 10 L 40 70" />
+    </g>
+    <g transform="translate(160, 20) scale(0.5) rotate(-20)">
+      <path d="M 30 20 L 10 40 L 30 60 M 70 20 L 90 40 L 70 60 M 60 10 L 40 70" />
+    </g>
+    <g transform="translate(20, 160) scale(0.7) rotate(45)">
+      <path d="M 30 20 L 10 40 L 30 60 M 70 20 L 90 40 L 70 60 M 60 10 L 40 70" />
+    </g>
+  </g>
+</svg>

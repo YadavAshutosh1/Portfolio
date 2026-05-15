@@ -1,0 +1,94 @@
+.logoloop {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  width: 100%;
+}
+
+.logoloop--fade {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 15%,
+    black 85%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 15%,
+    black 85%,
+    transparent
+  );
+}
+
+.logoloop__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.logoloop__list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  align-items: center;
+  gap: var(--logoloop-gap, 32px);
+  padding-right: var(--logoloop-gap, 32px);
+}
+
+.logoloop__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logoloop__node {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Pill Styling for Skills */
+.skill-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 10px 20px;
+  border-radius: 100px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+}
+
+[data-theme='light'] .skill-pill {
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.skill-pill svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 640px) {
+  .skill-pill {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    gap: 6px;
+  }
+  
+  .skill-pill svg {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .logoloop__list {
+    gap: 20px;
+  }
+}
