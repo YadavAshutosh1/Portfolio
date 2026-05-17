@@ -11,43 +11,41 @@ const Projects = () => {
     <section className="projects section" id="projects">
       <div className="container">
         <div className="section-label-wrapper">
-          <ShinyText
-            text="✨ MY WORK"
-            speed={2}
-            className="section-label shiny-label"
-          />
+          <div className="section-badge">
+            <span className="badge-dot"></span>
+            MY WORK
+          </div>
         </div>
-        
-        <motion.h2 
-          className="projects-heading"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+        <motion.div 
+          className="heading-box"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <span className="split-line-mask">
-            <motion.span 
-              className="split-line-inner"
-              initial={{ y: '100%' }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            >
-              Selected projects &
-            </motion.span>
-          </span>
-          <span className="split-line-mask">
-            <motion.span 
-              className="split-line-inner"
-              initial={{ y: '100%' }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            >
-              case studies.
-            </motion.span>
-          </span>
-        </motion.h2>
+          <div className="heading-box-border"></div>
+          <motion.h2 
+            className="projects-heading"
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
+            Selected projects & <span style={{ color: '#a3e635' }}>case studies.</span>
+          </motion.h2>
+        </motion.div>
         
+        {/* Swipe Hint for Mobile */}
+        <div className="swipe-hint">
+          <span className="swipe-text">SWIPE TO VIEW</span>
+          <motion.span 
+            className="swipe-icon"
+            animate={{ x: [0, 10, 0] }}
+            transition={{ repeat: Infinity, duration: 1.5 }}
+          >
+            →
+          </motion.span>
+        </div>
+
         <div className="projects-grid">
           {projectsData.map((project, index) => (
             <motion.div

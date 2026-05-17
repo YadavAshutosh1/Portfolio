@@ -1,7 +1,47 @@
 /* App-wide styles */
 .app {
+  max-width: 1600px; /* Increased to fill standard laptop screens at 100% zoom */
+  margin: 0 auto;
   min-height: 100vh;
   position: relative;
+  background-color: #050505; /* Deep space background (Dark Mode) */
+  box-shadow: 0 0 100px rgba(0, 0, 0, 0.5);
+  transition: background-color 0.4s ease;
+  overflow: hidden; /* Constrains background elements like Squares/Glows */
+  z-index: 0;
+}
+
+[data-theme='light'] .app {
+  background-color: #fcfcfd; /* Ultra clean white-gray */
+  border: none;
+  box-shadow: none;
+}
+
+/* ── Premium Light Mode Glows ── */
+[data-theme='light'] .app-content::before {
+  content: '';
+  position: fixed;
+  top: -10%;
+  left: -10%;
+  width: 50%;
+  height: 50%;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.08) 0%, transparent 70%);
+  filter: blur(80px);
+  z-index: -2;
+  pointer-events: none;
+}
+
+[data-theme='light'] .app-content::after {
+  content: '';
+  position: fixed;
+  bottom: -10%;
+  right: -10%;
+  width: 60%;
+  height: 60%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.06) 0%, transparent 70%);
+  filter: blur(100px);
+  z-index: -2;
+  pointer-events: none;
 }
 
 .app-content {

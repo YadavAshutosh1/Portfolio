@@ -79,22 +79,22 @@ const Contact = () => {
       <div className="container">
         
         {/* ── Heading Area ── */}
+        <div className="section-label-wrapper">
+          <div className="section-badge">
+            <span className="badge-dot"></span>
+            GET IN TOUCH
+          </div>
+        </div>
+
         <motion.div 
-          className="contact-header"
+          className="heading-box"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <div className="section-label-wrapper">
-            <ShinyText
-              text="✨ GET IN TOUCH"
-              speed={2}
-              className="section-label shiny-label"
-            />
-          </div>
+          <div className="heading-box-border"></div>
           <h2 className="contact-main-heading">
-            Let's build something<br />
-            <span className="accent-gradient">extraordinary</span> together.
+            Let's build something <span className="accent-gradient">extraordinary</span> together.
           </h2>
           <p className="contact-sub">
             Have a project in mind or want to collaborate? Drop me a message below 
@@ -193,7 +193,7 @@ const Contact = () => {
               <div className="info-card-glow"></div>
               <div className="info-header">
                 <div className="info-avatar">
-                  <img src="/hero_portrait.png" alt="Ashutosh Yadav" />
+                  <div className="avatar-text">AY</div>
                   <span className="avatar-status"></span>
                 </div>
                 <div>

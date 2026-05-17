@@ -34,27 +34,35 @@
 
 /* ── Individual Card ── */
 .p-card {
-  background: var(--bg-card);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
   overflow: hidden;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
 }
 
 [data-theme='light'] .p-card {
-  border-color: rgba(0, 0, 0, 0.06);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
 }
 
 .p-card:hover {
-  border-color: rgba(163, 230, 53, 0.15);
-  transform: translateY(-6px);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(163, 230, 53, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--accent-primary);
+  transform: translateY(-12px) scale(1.01);
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.4),
+    0 0 15px rgba(163, 230, 53, 0.1);
 }
 
 [data-theme='light'] .p-card:hover {
-  border-color: rgba(22, 163, 74, 0.15);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(22, 163, 74, 0.1);
+  background: #ffffff;
+  border-color: var(--accent-primary);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
 }
 
 /* ── Thumbnail ── */
@@ -64,7 +72,8 @@
   aspect-ratio: 16 / 10;
   overflow: hidden;
   position: relative;
-  background: var(--accent-soft);
+  background: var(--bg-warm);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .p-card-thumb img {
@@ -173,18 +182,19 @@
 
 .p-card-tag {
   font-size: 0.75rem;
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: rgba(163, 230, 53, 0.06);
-  color: var(--accent-primary);
-  font-weight: 600;
-  border: 1px solid rgba(163, 230, 53, 0.1);
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-body);
+  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.3s ease;
 }
 
-[data-theme='light'] .p-card-tag {
-  background: rgba(22, 163, 74, 0.05);
+.p-card:hover .p-card-tag {
+  background: rgba(163, 230, 53, 0.08);
   color: var(--accent-primary);
-  border-color: rgba(22, 163, 74, 0.1);
+  border-color: rgba(163, 230, 53, 0.2);
 }
 
 /* ── Action Row ── */
@@ -252,18 +262,104 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
+  .projects {
+    padding-bottom: 60px;
+    overflow: hidden; 
+  }
+
   .projects-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+    padding: 20px 20px 40px; 
+    margin: 0 -20px; 
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; 
+  }
+
+  .projects-grid::-webkit-scrollbar {
+    display: none; 
+  }
+
+  .p-card {
+    flex: 0 0 85vw; 
+    max-width: 340px;
+    scroll-snap-align: center;
+    height: auto;
+  }
+
+  .projects-heading {
+    font-size: 1.5rem !important;
+    margin-bottom: 20px;
   }
 
   .p-card-body {
     padding: 20px;
   }
 
-  .projects-heading {
-    font-size: 2.2rem;
-    margin-bottom: 40px;
+  .swipe-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    color: var(--accent-primary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    opacity: 0.8;
   }
+
+  .swipe-icon {
+    animation: swipeAnim 2s infinite;
+  }
+
+  @keyframes swipeAnim {
+    0%, 100% { transform: translateX(0); opacity: 0.5; }
+    50% { transform: translateX(10px); opacity: 1; }
+  }
+}
+
+@media (min-width: 769px) {
+  .swipe-hint {
+    display: none;
+  }
+}
+}
+
+/* ── Light Mode Overrides ── */
+[data-theme='light'] .project-card-new {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.06);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme='light'] .p-card-body {
+  background: #ffffff;
+}
+
+[data-theme='light'] .p-card-title {
+  color: #09090b;
+}
+
+[data-theme='light'] .p-card-desc {
+  color: #52525b;
+}
+
+[data-theme='light'] .project-link {
+  background: #f4f4f5;
+  color: #27272a;
+}
+
+[data-theme='light'] .project-link:hover {
+  background: #e4e4e7;
+}
+
+[data-theme='light'] .case-study-indicator {
+  background: rgba(22, 163, 74, 0.1);
+  color: #16a34a;
 }

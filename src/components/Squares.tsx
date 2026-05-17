@@ -23,6 +23,11 @@ const Squares: React.FC<SquaresProps> = ({
     (ctx: CanvasRenderingContext2D, width: number, height: number) => {
       ctx.clearRect(0, 0, width, height);
 
+      // Determine colors based on current theme
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const currentBorderColor = isLight ? 'rgba(0, 0, 0, 0.04)' : 'rgba(255, 255, 255, 0.03)';
+      const currentHoverColor = isLight ? 'rgba(0, 0, 0, 0.05)' : 'rgba(125, 190, 255, 0.06)';
+
       // Draw active squares
       const now = Date.now();
       squaresRef.current.forEach((sq, key) => {
@@ -32,16 +37,15 @@ const Squares: React.FC<SquaresProps> = ({
           return;
         }
 
-        // Smooth fade out easing
         const opacity = Math.max(0, 1 - Math.pow(elapsed / fadeDuration, 1.5)) * sq.opacity;
-        ctx.fillStyle = hoverFillColor;
+        ctx.fillStyle = currentHoverColor;
         ctx.globalAlpha = opacity;
         ctx.fillRect(sq.x, sq.y, squareSize, squareSize);
       });
 
       // Draw grid lines
       ctx.globalAlpha = 1;
-      ctx.strokeStyle = borderColor;
+      ctx.strokeStyle = currentBorderColor;
       ctx.lineWidth = 1;
       ctx.beginPath();
 
@@ -55,7 +59,7 @@ const Squares: React.FC<SquaresProps> = ({
       }
       ctx.stroke();
     },
-    [borderColor, hoverFillColor, squareSize, fadeDuration]
+    [squareSize, fadeDuration]
   );
 
   useEffect(() => {
@@ -124,8 +128,10 @@ const Squares: React.FC<SquaresProps> = ({
       style={{
         position: 'fixed',
         top: 0,
-        left: 0,
-        width: '100vw',
+        left: '50%',
+        transform: 'translateX(-50%)',
+        width: '100%',
+        maxWidth: '2000px', /* Matches .app max-width */
         height: '100vh',
         pointerEvents: 'none',
         zIndex: 0

@@ -43,12 +43,25 @@ const ProjectDetails = () => {
 
         {/* ── Top Navigation ── */}
         <div className="pd-top-nav">
-          <Link to={`/project/${prevProject.id}`} className="pd-nav-btn">
-            <ArrowLeft size={16} /> Previous Project
-          </Link>
-          <Link to={`/project/${nextProject.id}`} className="pd-nav-btn primary">
-            Next Project <ArrowRight size={16} />
-          </Link>
+          {projectIndex === 0 ? (
+            <Link to="/" className="pd-nav-btn">
+              <ArrowLeft size={16} /> Back to Portfolio
+            </Link>
+          ) : (
+            <Link to={`/project/${prevProject.id}`} className="pd-nav-btn">
+              <ArrowLeft size={16} /> Previous Project
+            </Link>
+          )}
+
+          {projectIndex === projectsData.length - 1 ? (
+            <Link to="/" className="pd-nav-btn primary">
+              Back to Portfolio <ArrowRight size={16} />
+            </Link>
+          ) : (
+            <Link to={`/project/${nextProject.id}`} className="pd-nav-btn primary">
+              Next Project <ArrowRight size={16} />
+            </Link>
+          )}
         </div>
 
         {/* ── Hero Section ── */}
@@ -71,8 +84,11 @@ const ProjectDetails = () => {
             </div>
           </div>
           <div className="pd-hero-right">
-            <div className="pd-hero-image">
-              <img src={project.image} alt={project.title} />
+            <div className="pd-image-frame-wrapper">
+              <div className="animated-border-bg-pd"></div>
+              <div className="pd-hero-image">
+                <img src={project.image} alt={project.title} />
+              </div>
             </div>
           </div>
         </SpotlightCard>

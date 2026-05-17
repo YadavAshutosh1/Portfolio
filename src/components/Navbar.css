@@ -2,8 +2,10 @@
 .navbar {
   position: fixed;
   top: 0;
-  left: 0;
+  left: 50%;
+  transform: translateX(-50%);
   width: 100%;
+  max-width: 1600px; /* Matches app max-width */
   z-index: 1000;
   pointer-events: none;
   padding: 0;
@@ -59,14 +61,14 @@
 }
 
 [data-theme='light'] .nav-inner {
-  background-color: rgba(255, 255, 255, 0);
+  background-color: rgba(0, 0, 0, 0.02); /* Very subtle light gray at top */
   border-bottom: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 [data-theme='light'] .nav-inner.scrolled {
-  background-color: rgba(255, 255, 255, 0.85);
-  outline: 1px solid rgba(0, 0, 0, 0.1);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  background-color: rgba(244, 244, 245, 0.95); /* Defined light gray pill when scrolled */
+  outline: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
 }
 
 /* Logo */
@@ -102,6 +104,25 @@
   overflow: hidden;
   height: 24px;
   display: block;
+}
+
+[data-theme='light'] .nav-link:hover {
+  color: #16a34a;
+}
+
+[data-theme='light'] .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #16a34a;
+  transition: width 0.3s ease;
+}
+
+[data-theme='light'] .nav-link:hover::after {
+  width: 100%;
 }
 
 .nav-text-wrapper {

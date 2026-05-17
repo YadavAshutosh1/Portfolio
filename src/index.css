@@ -79,7 +79,7 @@ html {
 
 body {
   font-family: var(--font-body);
-  background-color: var(--bg-cream);
+  background-color: #050505; /* Solid dark background for the "outside" space */
   color: var(--text-dark);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -108,8 +108,8 @@ img {
 
 /* Layout */
 .section {
-  padding: 140px 8% 80px;
-  min-height: calc(100vh - 200px);
+  padding: 100px 5% 40px; /* Increased top padding */
+  min-height: auto;
 }
 
 @media (max-width: 768px) {
@@ -120,7 +120,7 @@ img {
 }
 
 .container {
-  max-width: 1200px;
+  max-width: 1200px; /* Reduced for a more focused and premium look */
   margin: 0 auto;
   width: 100%;
 }
@@ -149,6 +149,7 @@ img {
 
 .split-line-inner {
   display: block;
+  white-space: nowrap;
   will-change: transform, opacity;
   transform-origin: bottom center;
 }
@@ -160,4 +161,124 @@ img {
 ::selection {
   background: var(--accent-primary);
   color: white;
+}
+
+/* Stylish Section Badge */
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(163, 230, 53, 0.05); /* Lime tint */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(163, 230, 53, 0.15);
+  padding: 8px 20px;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #a3e635; /* Primary lime accent */
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 15px rgba(163, 230, 53, 0.05);
+  transition: all 0.3s ease;
+}
+
+.section-badge:hover {
+  background: rgba(163, 230, 53, 0.1);
+  border-color: rgba(163, 230, 53, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(163, 230, 53, 0.15);
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  background: #a3e635;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(163, 230, 53, 0.8);
+}
+
+/* Stylish Heading Box - Global */
+.heading-box {
+  position: relative;
+  padding: 25px 50px;
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(15px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+  max-width: 90%; /* Responsive cap */
+  width: fit-content; /* Shrink to text */
+  margin: 0 auto 50px; /* Reduced from 80px */
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.heading-box h2 {
+  font-size: clamp(2.2rem, 5vw, 3.8rem); /* Expanded text */
+  margin: 0;
+  line-height: 1.1;
+}
+
+.heading-box-border {
+  position: absolute;
+  inset: 0;
+  border-radius: 32px;
+  padding: 1px;
+  background: linear-gradient(
+    90deg, 
+    rgba(163, 230, 53, 0.5), 
+    transparent, 
+    rgba(163, 230, 53, 0.5)
+  );
+  -webkit-mask: 
+     linear-gradient(#fff 0 0) content-box, 
+     linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .section-badge {
+    padding: 6px 16px;
+    font-size: 0.7rem;
+    margin-bottom: 15px;
+  }
+
+  .heading-box {
+    padding: 15px 25px;
+    margin-bottom: 30px;
+    border-radius: 18px;
+    width: 95%;
+  }
+
+  .heading-box h2 {
+    font-size: 1.4rem !important; /* Force smaller size on mobile */
+    line-height: 1.3;
+  }
+
+  .heading-box-border {
+    border-radius: 18px;
+  }
+}
+
+/* ── Light Mode Global Overrides ── */
+[data-theme='light'] .section-badge {
+  background: #f4f4f5;
+  border-color: #e4e4e7;
+  color: #52525b;
+}
+
+[data-theme='light'] .heading-box {
+  background: rgba(114, 140, 90, 0.08); /* Sage Green (#728c5a) with low visibility */
+  border-color: rgba(114, 140, 90, 0.15);
+}
+
+[data-theme='light'] .heading-box-border {
+  border-color: rgba(114, 140, 90, 0.2);
 }

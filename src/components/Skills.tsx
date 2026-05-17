@@ -38,44 +38,30 @@ const Skills = () => {
     <section className="skills section" id="skills">
       <div className="container skills-header-container">
         <div className="section-label-wrapper">
-          <ShinyText
-            text="✨ TECHNOLOGIES & TOOLS"
-            speed={2}
-            className="section-label shiny-label"
-          />
+          <div className="section-badge">
+            <span className="badge-dot"></span>
+            TECHNOLOGIES & TOOLS
+          </div>
         </div>
         
-        <motion.h2 
-          className="skills-heading"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+        <motion.div 
+          className="heading-box"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', fontWeight: 800, letterSpacing: '-0.04em' }}
         >
-          <span className="split-line-mask">
-            <motion.span 
-              className="split-line-inner"
-              initial={{ y: '100%' }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            >
-              My digital
-            </motion.span>
-          </span>
-          <span className="split-line-mask">
-            <motion.span 
-              className="split-line-inner"
-              initial={{ y: '100%' }}
-              whileInView={{ y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              style={{ color: 'var(--accent-primary)' }}
-            >
-              toolkit.
-            </motion.span>
-          </span>
-        </motion.h2>
+          <div className="heading-box-border"></div>
+          <motion.h2 
+            className="skills-heading"
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            style={{ fontSize: 'clamp(2.5rem, 5vw, 3.2rem)', fontWeight: 800, letterSpacing: '-0.04em', margin: 0 }}
+          >
+            My digital <span style={{ color: 'var(--accent-primary)' }}>toolkit.</span>
+          </motion.h2>
+        </motion.div>
       </div>
 
       <div className="skills-marquee-container" style={{ display: 'flex', flexDirection: 'column', gap: '30px', overflow: 'hidden', paddingBottom: '80px' }}>

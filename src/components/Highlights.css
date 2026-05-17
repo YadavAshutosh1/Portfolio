@@ -1,0 +1,202 @@
+.highlights-section {
+  padding: 40px 0;
+  position: relative;
+  z-index: 10;
+}
+
+.highlights-container {
+  width: 100%;
+  padding: 0 5%;
+}
+
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px; /* Tighter, equal gaps */
+  width: 100%;
+}
+
+.h-card {
+  position: relative;
+  height: 180px; /* Slightly shorter for full-width row */
+  border-radius: 24px;
+  padding: 1.5px;
+  overflow: hidden;
+  background: transparent;
+  transition: transform 0.4s ease;
+}
+
+.h-card:hover {
+  transform: translateY(-5px); /* Subtle lift */
+}
+
+.h-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #09090b;
+  border-radius: 23px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  z-index: 1;
+  transition: all 0.4s ease;
+}
+
+.h-card:hover .h-card-inner {
+  /* Removed background change to keep it clean */
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5); /* Keep the raised effect */
+}
+
+/* Animated Border Logic */
+.h-border-animation {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    transparent, 
+    transparent, 
+    var(--accent-primary)
+  );
+  animation: rotateBorder 4s linear infinite;
+  z-index: 0;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+.h-card:hover .h-border-animation {
+  opacity: 1;
+}
+
+@keyframes rotateBorder {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.h-card-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.h-icon-wrapper {
+  width: 50px;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.h-icon {
+  font-size: 1.4rem;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.h-card:hover .h-icon {
+  /* Icon scale removed */
+}
+
+.h-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+.h-subtitle {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: 0.1em;
+  margin: 0;
+  opacity: 0.8;
+}
+
+.h-stat {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 4px;
+  opacity: 0.6;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .highlights-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .highlights-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2x2 layout for mobile */
+    gap: 12px;
+  }
+  .h-card {
+    height: 160px; /* Tighter height for 2x2 */
+  }
+  .h-title {
+    font-size: 0.85rem;
+  }
+  .h-subtitle {
+    font-size: 0.65rem;
+  }
+  .h-icon-wrapper {
+    width: 40px;
+    height: 40px;
+  }
+  .h-icon {
+    font-size: 1.1rem;
+  }
+}
+
+/* ── Light Mode Overrides ── */
+[data-theme='light'] .h-card {
+  border-radius: 20px;
+}
+
+[data-theme='light'] .h-card-inner {
+  background: #ffffff !important;
+  border-radius: 20px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04) !important;
+  border: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+[data-theme='light'] .h-icon-wrapper {
+  background: rgba(22, 163, 74, 0.08) !important;
+  border-color: rgba(22, 163, 74, 0.1) !important;
+  color: #16a34a !important;
+}
+
+[data-theme='light'] .h-title {
+  color: #18181b !important;
+  font-weight: 700 !important;
+}
+
+[data-theme='light'] .h-subtitle {
+  color: #52525b !important;
+  font-weight: 500 !important;
+}
+
+[data-theme='light'] .h-stat {
+  color: #16a34a !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+
+[data-theme='light'] .h-border-animation {
+  display: none !important; /* Hide border animation in light mode for cleaner look */
+}
