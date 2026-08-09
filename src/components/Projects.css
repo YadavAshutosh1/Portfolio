@@ -64,31 +64,98 @@
   aspect-ratio: 16 / 10;
   overflow: hidden;
   position: relative;
-  background: var(--accent-soft);
+  background: #0d1117;
+}
+
+/* Browser chrome — slides down on hover */
+.p-card-thumb::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  background: #1c2128;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  z-index: 3;
+  transform: translateY(-100%);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Colored dots inside ::before using box-shadow trick */
+.p-card-thumb::after {
+  content: '● ● ●';
+  position: absolute;
+  top: 8px;
+  left: 14px;
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: transparent;
+  text-shadow: 0 0 0 #ff5f56, 14px 0 0 #ffbd2e, 28px 0 0 #27c93f;
+  z-index: 4;
+  transform: translateY(-200%);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.04s;
+}
+
+.p-card:hover .p-card-thumb::before,
+.p-card:hover .p-card-thumb::after {
+  transform: translateY(0);
 }
 
 .p-card-thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), filter 0.3s ease;
+  filter: brightness(0.85);
 }
 
 .p-card:hover .p-card-thumb img {
-  transform: scale(1.05);
+  transform: scale(1.06) translateY(4px);
+  filter: brightness(1);
+}
+
+/* ── Thumbnail fallback (no image) ── */
+.p-thumb-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+  font-family: 'Fira Code', monospace;
+  color: rgba(163, 230, 53, 0.4);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  transition: color 0.3s ease;
+}
+
+.p-thumb-placeholder .icon {
+  font-size: 2.5rem;
+  opacity: 0.3;
+  transition: opacity 0.3s ease;
+}
+
+.p-card:hover .p-thumb-placeholder {
+  color: rgba(163, 230, 53, 0.7);
+}
+.p-card:hover .p-thumb-placeholder .icon {
+  opacity: 0.6;
 }
 
 /* Hover overlay */
 .p-card-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(4px);
+  background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 60%);
   display: flex;
   align-items: center;
   justify-content: center;
   opacity: 0;
   transition: opacity 0.3s ease;
+  z-index: 2;
 }
 
 .p-card:hover .p-card-overlay {
@@ -107,6 +174,7 @@
   font-size: 0.85rem;
   transform: translateY(10px);
   transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  backdrop-filter: blur(4px);
 }
 
 .p-card:hover .p-view-pill {
@@ -159,6 +227,7 @@
   color: var(--text-body);
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }

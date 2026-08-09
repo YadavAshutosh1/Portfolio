@@ -57,67 +57,35 @@ export const projectsData: Project[] = [
     tags: ['React', 'Node.js', 'MongoDB', 'Socket.io']
   },
   {
-    id: 'winzee-chat',
-    title: 'Winzee Web Chat',
-    icon: '💬',
-    category: 'Product Design',
-    year: '2023',
-    desc: 'Real-time messaging platform with seamless sync across all devices, built for speed and simplicity.',
-    image: '/project2.png',
-    screenshots: ['/project2.png', '/project2.png', '/project2.png'],
+    id: 'school-management',
+    title: 'School Management System',
+    icon: '🏫',
+    category: 'Full Stack Development',
+    year: '2025',
+    desc: 'A comprehensive MERN stack school management platform to streamline class organization, attendance tracking, performance assessment, and faculty-student communication.',
+    image: '/school-management.png',
+    screenshots: ['/school-management.png', '/school-management.png', '/school-management.png'],
     link: '#',
-    github: 'https://github.com/yadavashutosh1',
-    problem: "Most corporate chat tools are either too heavy or don't offer enough customization for specific team needs.",
-    solution: "Built a modular chat interface focused on performance and minimalism, with toggleable features like file sharing and voice notes.",
-    impact: 'Enables teams, communities, and friends to communicate instantly, improving collaboration and connectivity in real-time.',
+    github: 'https://github.com/YadavAshutosh1/MERN-School-Management-System',
+    problem: 'Schools struggle with manual record-keeping, scattered attendance data, and inefficient communication between teachers, students, and administrators.',
+    solution: 'Built a full-stack MERN application with role-based dashboards for Admin, Teachers, and Students — centralizing all school operations in one platform.',
+    impact: 'Enables schools to digitize their entire workflow — from student enrollment to performance tracking — reducing administrative overhead and improving transparency.',
     features: [
-      'Real-time messaging with instant delivery',
-      'User authentication and online status',
-      'Group conversations and channels',
-      'File and media sharing',
-      'Message notifications',
-      'Responsive design for mobile & desktop'
-    ],
-    techStack: [
-      { name: 'Next.js', role: 'Frontend Framework', icon: '▲' },
-      { name: 'Firebase', role: 'Backend & Auth', icon: '🔥' },
-      { name: 'Tailwind CSS', role: 'Styling Framework', icon: '🎨' },
-      { name: 'Framer Motion', role: 'Animations', icon: '🎭' },
-      { name: 'TypeScript', role: 'Type Safety', icon: '🔷' },
-      { name: 'Socket.IO', role: 'Real-time Engine', icon: '🔌' }
-    ],
-    tags: ['Next.js', 'Firebase', 'Tailwind CSS', 'Framer Motion']
-  },
-  {
-    id: 'ai-interface',
-    title: 'AI Chat Interface',
-    icon: '🤖',
-    category: 'Frontend Engineering',
-    year: '2024',
-    desc: 'Modern AI interaction dashboard built with performance in mind, providing a clean and intuitive user experience.',
-    image: '/project1.png',
-    screenshots: ['/project1.png', '/project1.png', '/project1.png'],
-    link: '#',
-    github: 'https://github.com/yadavashutosh1',
-    problem: 'Early AI interfaces often felt clunky and lacked proper context management for long, complex conversations.',
-    solution: 'Developed a stream-optimized frontend that handles high-frequency text updates smoothly with persistent local context storage.',
-    impact: 'Dramatically improved the user experience of AI interactions, making them feel natural and responsive rather than mechanical.',
-    features: [
-      'Streaming AI responses in real-time',
-      'Persistent conversation history',
-      'Context window management',
-      'Code syntax highlighting',
-      'Dark & light mode support',
-      'Mobile responsive layout'
+      'Role-based access: Admin, Teacher & Student dashboards',
+      'Student & faculty management with records',
+      'Attendance tracking and reporting',
+      'Performance assessment and marks management',
+      'Feedback and communication system',
+      'Responsive design for all devices'
     ],
     techStack: [
       { name: 'React.js', role: 'Frontend Library', icon: '⚛' },
-      { name: 'TypeScript', role: 'Type Safety', icon: '🔷' },
-      { name: 'OpenAI API', role: 'AI Integration', icon: '🧠' },
-      { name: 'GSAP', role: 'Animations', icon: '✨' },
-      { name: 'Node.js', role: 'Backend Runtime', icon: '🟢' },
+      { name: 'Node.js', role: 'Runtime Environment', icon: '🟢' },
+      { name: 'Express.js', role: 'Web Framework', icon: '⚡' },
+      { name: 'MongoDB', role: 'Database', icon: '🍃' },
+      { name: 'Redux', role: 'State Management', icon: '🔄' },
       { name: 'Tailwind CSS', role: 'Styling Framework', icon: '🎨' }
     ],
-    tags: ['React', 'TypeScript', 'OpenAI API', 'GSAP']
-  }
+    tags: ['React', 'Node.js', 'MongoDB', 'Express']
+  },
 ];

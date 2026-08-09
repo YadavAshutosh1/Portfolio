@@ -60,7 +60,23 @@ const Projects = () => {
             >
               {/* Thumbnail */}
               <Link to={`/project/${project.id}`} className="p-card-thumb">
-                <img src={project.image} alt={project.title} />
+                {project.image ? (
+                  <img src={project.image} alt={project.title}
+                    onError={(e) => {
+                      const t = e.currentTarget;
+                      t.style.display = 'none';
+                      const placeholder = t.nextElementSibling as HTMLElement;
+                      if (placeholder) placeholder.style.display = 'flex';
+                    }}
+                  />
+                ) : null}
+                <div
+                  className="p-thumb-placeholder"
+                  style={{ display: project.image ? 'none' : 'flex' }}
+                >
+                  <span className="icon">{project.icon}</span>
+                  <span>~ {project.id}</span>
+                </div>
                 <div className="p-card-overlay">
                   <span className="p-view-pill">
                     View Details <ArrowUpRight size={14} />

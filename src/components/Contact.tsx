@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaLinkedin, FaGithub, FaInstagram, FaTwitter } from 'react-icons/fa';
-import { FiMail, FiSend, FiUser, FiMessageSquare, FiArrowUpRight } from 'react-icons/fi';
+import { FaLinkedin, FaGithub, FaInstagram } from 'react-icons/fa';
+import { FiMail, FiSend, FiUser, FiMessageSquare, FiArrowUpRight, FiDownload } from 'react-icons/fi';
 import { ChevronDown } from 'lucide-react';
 import ShinyText from './ShinyText';
 import './Contact.css';
@@ -32,9 +32,8 @@ const faqs = [
 const socialLinks = [
   { icon: <FaLinkedin size={18} />, href: 'https://www.linkedin.com/in/ashutosh-yadav-1668612a1/', label: 'LinkedIn', color: '#0077B5' },
   { icon: <FaGithub size={18} />, href: 'https://github.com/yadavashutosh1', label: 'GitHub', color: '#fff' },
-  { icon: <FaInstagram size={18} />, href: '#', label: 'Instagram', color: '#E4405F' },
-  { icon: <FaTwitter size={18} />, href: '#', label: 'Twitter', color: '#1DA1F2' },
-  { icon: <FiMail size={18} />, href: 'mailto:ashutosh.yadav@example.com', label: 'Email', color: '#a3e635' },
+  { icon: <FaInstagram size={18} />, href: 'https://www.instagram.com/ashutoshyadav22940/', label: 'Instagram', color: '#E4405F' },
+  { icon: <FiMail size={18} />, href: 'mailto:aadiyadav907979@gmail.com', label: 'Email', color: '#a3e635' },
 ];
 
 const Contact = () => {
@@ -193,7 +192,7 @@ const Contact = () => {
               <div className="info-card-glow"></div>
               <div className="info-header">
                 <div className="info-avatar">
-                  <img src="/hero_portrait.png" alt="Ashutosh Yadav" />
+                  <div className="avatar-initials">AY</div>
                   <span className="avatar-status"></span>
                 </div>
                 <div>
@@ -205,6 +204,10 @@ const Contact = () => {
                 Open to freelance projects, full-time roles, and exciting collaborations. 
                 Let's create something amazing!
               </p>
+              <div className="info-meta">
+                <span className="info-meta-badge">⚡ Replies within 24h</span>
+                <span className="info-meta-badge">🕐 IST (UTC+5:30)</span>
+              </div>
               <div className="info-divider"></div>
               <div className="social-grid">
                 {socialLinks.map((link, i) => (
@@ -240,6 +243,24 @@ const Contact = () => {
               <div>
                 <strong>Prefer WhatsApp?</strong>
                 <span>Chat with me directly →</span>
+              </div>
+            </motion.a>
+
+            {/* Resume Download */}
+            <motion.a
+              href="/Ashutosh_Yadav_Resume.pdf"
+              download
+              className="resume-cta"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4 }}
+              whileHover={{ scale: 1.02 }}
+            >
+              <span className="wa-emoji"><FiDownload size={20} /></span>
+              <div>
+                <strong>Download Resume</strong>
+                <span>View my full CV →</span>
               </div>
             </motion.a>
           </div>

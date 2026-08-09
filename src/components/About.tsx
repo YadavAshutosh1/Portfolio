@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import './About.css';
 import ProfileCard from './ProfileCard';
+import TerminalCard from './TerminalCard';
 import ShinyText from './ShinyText';
 
 const highlights = [
@@ -87,24 +88,14 @@ const About = () => {
             </div>
           </motion.div>
 
-          <motion.div 
+          <motion.div
             style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
           >
-            <ProfileCard
-              name="Ashutosh Yadav"
-              title="Full Stack Developer"
-              avatarUrl="/hero_portrait.png"
-              iconUrl="/iconpattern.svg"
-              showUserInfo={false}
-              enableTilt={true}
-              behindGlowEnabled={true}
-              behindGlowColor="rgba(125, 190, 255, 0.67)"
-              innerGradient="linear-gradient(145deg, #2a3143 0%, #0f1423 100%)"
-            />
+            <TerminalCard />
           </motion.div>
         </div>
       </div>

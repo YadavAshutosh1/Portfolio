@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { FaLinkedin, FaGithub, FaInstagram, FaTwitter } from 'react-icons/fa';
+import { FaLinkedin, FaGithub, FaInstagram } from 'react-icons/fa';
 import { FiMail } from 'react-icons/fi';
 import './Footer.css';
 
@@ -18,14 +18,11 @@ const Footer = () => {
             <a href="https://github.com/yadavashutosh1" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
               <FaGithub size={20} />
             </a>
-            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <a href="https://www.instagram.com/ashutoshyadav22940/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
               <FaInstagram size={20} />
             </a>
-            <a href="mailto:ashutosh.yadav@example.com" aria-label="Email">
+            <a href="mailto:aadiyadav907979@gmail.com" aria-label="Email">
               <FiMail size={20} />
-            </a>
-            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
-              <FaTwitter size={20} />
             </a>
           </div>
         </div>

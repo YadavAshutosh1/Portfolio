@@ -1,0 +1,135 @@
+/* ══════════════════════════════════════
+   Terminal Card — About Section
+   ══════════════════════════════════════ */
+
+.terminal-card {
+  width: 100%;
+  max-width: 480px;
+  border-radius: 16px;
+  background: #0d1117;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 0 0 1px rgba(163, 230, 53, 0.06),
+    0 30px 80px rgba(0, 0, 0, 0.5),
+    0 0 60px rgba(163, 230, 53, 0.04);
+  overflow: hidden;
+  font-family: 'Fira Code', 'Cascadia Code', 'Courier New', monospace;
+}
+
+[data-theme='light'] .terminal-card {
+  background: #1a1f2e;
+  border-color: rgba(163, 230, 53, 0.15);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+}
+
+/* ── macOS Header ── */
+.t-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.t-dots {
+  display: flex;
+  gap: 7px;
+}
+
+.t-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+}
+.t-dot.red    { background: #ff5f56; }
+.t-dot.yellow { background: #ffbd2e; }
+.t-dot.green  { background: #27c93f; }
+
+.t-title {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.03em;
+}
+
+/* ── Body ── */
+.t-body {
+  padding: 28px 30px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 280px;
+}
+
+/* ── Lines ── */
+.t-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Command line */
+.t-cmd {
+  color: #e6edf3;
+  margin-top: 16px;
+}
+.t-cmd:first-child { margin-top: 0; }
+
+.t-prompt {
+  color: #a3e635;
+  font-weight: 700;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.t-hash {
+  color: #6e7681;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+/* Output line */
+.t-output {
+  color: #8b949e;
+  padding-left: 20px;
+}
+
+/* Success / available */
+.t-success {
+  color: #3fb950;
+  padding-left: 20px;
+  font-weight: 600;
+}
+
+/* Git log */
+.t-log {
+  color: #79c0ff;
+  padding-left: 20px;
+  font-size: 0.83rem;
+}
+
+/* ── Cursors ── */
+.t-cursor {
+  color: #a3e635;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.t-cursor.t-blink {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ── Final idle line ── */
+.t-final {
+  margin-top: 16px;
+}
